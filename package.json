@@ -1,0 +1,20 @@
+{
+  "name": "zarvadon-reach",
+  "version": "0.1.0",
+  "description": "Reachability-aware dependency advisory triage: separates the CVEs that can actually run in your code from the noise in npm audit.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "zarva": "bin/zarva.js" },
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "scan": "node bin/zarva.js scan",
+    "bench": "node scripts/bench.js"
+  },
+  "files": ["bin", "src", "docs", "README.md", "LICENSE"],
+  "keywords": ["security", "supply-chain", "npm", "osv", "reachability", "sast"],
+  "author": "ZARVADON",
+  "repository": { "type": "git", "url": "git+https://github.com/ahmedpdf445-stack/zarvadon-reach.git" }
+}
