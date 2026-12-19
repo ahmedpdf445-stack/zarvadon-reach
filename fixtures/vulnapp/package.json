@@ -1,0 +1,24 @@
+{
+  "name": "zarvadon-fixture-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixture: a small Express service with deliberately pinned old dependencies, used to measure advisory triage. Not a real product.",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js", "build": "node scripts/build.js" },
+  "dependencies": {
+    "express": "4.16.0",
+    "lodash": "4.17.15",
+    "jsonwebtoken": "8.5.1",
+    "ejs": "3.1.5",
+    "semver": "5.7.1",
+    "node-fetch": "2.6.0",
+    "cookie-parser": "1.4.5",
+    "minimist": "1.2.0",
+    "tar": "6.1.0",
+    "axios": "0.21.1"
+  },
+  "devDependencies": {
+    "mocha": "5.2.0",
+    "serialize-javascript": "1.9.1"
+  }
+}
