@@ -1,0 +1,340 @@
+ZARVADON Reach  ·  zarvadon-fixture-app  ·  /home/sandbox/projects/zarvadon-reach/fixtures/vulnapp
+111 installed packages, 110 queried, 7 source files, entry: src/server.js
+
+95 advisories affect an installed version: 98 package-advisory pairs across 21 packages.
+   14  reachable at runtime
+   17  in the runtime install closure
+   24  test-only
+   37  imported outside the entry graph
+    6  dev-only, never imported
+
+31 can run when the app runs (13 packages). 67 cannot be loaded from any entry point.
+
+UPGRADES THAT CLOSE WHAT CAN RUN  (13 packages)
+  lodash          4.17.15 -> 4.18.0      closes  5/5  npm install lodash@4.18.0
+  jsonwebtoken    8.5.1 -> 9.0.0         closes  3/3  npm install jsonwebtoken@9.0.0
+  ejs             3.1.5 -> 3.1.10        closes  2/2  npm install ejs@3.1.10
+  semver          5.7.1 -> 5.7.3         closes  2/2  npm install semver@5.7.3
+  express         4.16.0 -> 4.20.0       closes  2/2  npm install express@4.20.0
+  minimatch       3.0.4 -> 3.1.4         closes  4/4  # add to package.json: "overrides": { "minimatch": "3.1.4" }, then npm install
+  body-parser     1.18.2 -> 1.20.9       closes  3/3  # add to package.json: "overrides": { "body-parser": "1.20.9" }, then npm install
+  path-to-regexp  0.1.7 -> 0.1.13        closes  3/3  # add to package.json: "overrides": { "path-to-regexp": "0.1.13" }, then npm install
+  qs              6.5.1 -> 6.16.0        closes  3/3  # add to package.json: "overrides": { "qs": "6.16.0" }, then npm install
+  cookie          0.4.0 -> 0.7.0         closes  1/1  # add to package.json: "overrides": { "cookie": "0.7.0" }, then npm install
+  cookie          0.3.1 -> 0.7.0         closes  1/1  # add to package.json: "overrides": { "cookie": "0.7.0" }, then npm install
+  send            0.16.0 -> 0.19.0       closes  1/1  # add to package.json: "overrides": { "send": "0.19.0" }, then npm install
+  serve-static    1.13.0 -> 1.16.0       closes  1/1  # add to package.json: "overrides": { "serve-static": "1.16.0" }, then npm install
+
+CAN RUN IN PRODUCTION
+
+[CRITICAL 9.8] GHSA-phwq-j96m-2c2q  ejs@3.1.5  (direct)
+  ejs template injection vulnerability
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js -> src/util/template.js:1
+  fix: 3.1.7 (patch)  ·  dependent ranges allow it
+  $ npm install ejs@3.1.7
+  https://osv.dev/vulnerability/GHSA-phwq-j96m-2c2q
+
+[HIGH 8.1] GHSA-8cf7-32gw-wr33  jsonwebtoken@8.5.1  (direct)
+  jsonwebtoken unrestricted key type could lead to legacy keys usage 
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js -> src/routes/auth.js:1
+  symbols named by the advisory: alg, allowInvalidAsymmetricKeyTypes -> not-referenced
+  fix: 9.0.0 (major)  ·  dependent ranges allow it
+  $ npm install jsonwebtoken@9.0.0
+  https://osv.dev/vulnerability/GHSA-8cf7-32gw-wr33
+
+[HIGH 7.2] GHSA-35jh-r3h4-6jhm  lodash@4.17.15  (direct)
+  Command Injection in lodash
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js:3
+  fix: 4.17.21 (patch)  ·  dependent ranges allow it
+  $ npm install lodash@4.17.21
+  https://osv.dev/vulnerability/GHSA-35jh-r3h4-6jhm
+
+[HIGH 7.4] GHSA-p6mc-m468-83gw  lodash@4.17.15  (direct)
+  Prototype Pollution in lodash
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js:3
+  symbols named by the advisory: pick, set, setWith, update, updateWith, zipObjectDeep -> not-referenced
+  fix: 4.17.19 (patch)  ·  dependent ranges allow it
+  $ npm install lodash@4.17.19
+  https://osv.dev/vulnerability/GHSA-p6mc-m468-83gw
+
+[HIGH 8.1] GHSA-r5fr-rjxr-66jc  lodash@4.17.15  (direct)
+  lodash vulnerable to Code Injection via `_.template` imports key names
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js:3
+  symbols named by the advisory: template, variable, imports, assignInWith, prototype, importsKeys, reForbiddenIdentifierChars, assignWith -> referenced
+  fix: 4.18.0 (minor)  ·  dependent ranges allow it
+  $ npm install lodash@4.18.0
+  https://osv.dev/vulnerability/GHSA-r5fr-rjxr-66jc
+
+[HIGH 7.5] GHSA-c2qf-rxjj-qqgw  semver@5.7.1  (direct)
+  semver vulnerable to Regular Expression Denial of Service
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js -> src/util/version.js:1
+  fix: 5.7.2 (patch)  ·  dependent ranges allow it
+  $ npm install semver@5.7.2
+  https://osv.dev/vulnerability/GHSA-c2qf-rxjj-qqgw
+
+[HIGH 7.5] GHSA-27r3-jxmh-p828  body-parser@1.18.2
+  body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  body-parser@1.18.2 -> express@4.16.0
+  fix: 1.20.9 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "body-parser": "1.20.9" }, then npm install
+  $ # or upgrade the package that pulls it in: express > body-parser
+  https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828
+
+[HIGH 7.5] GHSA-qwcr-r2fm-qrc7  body-parser@1.18.2
+  body-parser vulnerable to denial of service when url encoding is enabled
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  body-parser@1.18.2 -> express@4.16.0
+  fix: 1.20.3 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "body-parser": "1.20.3" }, then npm install
+  $ # or upgrade the package that pulls it in: express > body-parser
+  https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7
+
+[HIGH 7.5] GHSA-23c5-xmqv-rm74  minimatch@3.0.4
+  minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  minimatch@5.1.9 -> filelist@1.0.6 -> jake@10.9.4 -> ejs@3.1.5
+  fix: 3.1.4 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "minimatch": "3.1.4" }, then npm install
+  $ # or upgrade the package that pulls it in: mocha > minimatch
+  https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74
+
+[HIGH] GHSA-3ppc-4f35-3m26  minimatch@3.0.4
+  minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  minimatch@5.1.9 -> filelist@1.0.6 -> jake@10.9.4 -> ejs@3.1.5
+  fix: 3.1.3 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "minimatch": "3.1.3" }, then npm install
+  $ # or upgrade the package that pulls it in: mocha > minimatch
+  https://osv.dev/vulnerability/GHSA-3ppc-4f35-3m26
+
+[HIGH 7.5] GHSA-7r86-cg39-jmmj  minimatch@3.0.4
+  minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  minimatch@5.1.9 -> filelist@1.0.6 -> jake@10.9.4 -> ejs@3.1.5
+  fix: 3.1.3 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "minimatch": "3.1.3" }, then npm install
+  $ # or upgrade the package that pulls it in: mocha > minimatch
+  https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj
+
+[HIGH 7.5] GHSA-f8q6-p94x-37v3  minimatch@3.0.4
+  minimatch ReDoS vulnerability
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  minimatch@5.1.9 -> filelist@1.0.6 -> jake@10.9.4 -> ejs@3.1.5
+  fix: 3.0.5 (patch)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "minimatch": "3.0.5" }, then npm install
+  $ # or upgrade the package that pulls it in: mocha > minimatch
+  https://osv.dev/vulnerability/GHSA-f8q6-p94x-37v3
+
+[HIGH 7.5] GHSA-37ch-88jc-xwx2  path-to-regexp@0.1.7
+  path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  path-to-regexp@0.1.7 -> express@4.16.0
+  fix: 0.1.13 (patch)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "path-to-regexp": "0.1.13" }, then npm install
+  $ # or upgrade the package that pulls it in: express > path-to-regexp
+  https://osv.dev/vulnerability/GHSA-37ch-88jc-xwx2
+
+[HIGH 7.5] GHSA-9wv6-86v2-598j  path-to-regexp@0.1.7
+  path-to-regexp outputs backtracking regular expressions
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  path-to-regexp@0.1.7 -> express@4.16.0
+  fix: 0.1.10 (patch)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "path-to-regexp": "0.1.10" }, then npm install
+  $ # or upgrade the package that pulls it in: express > path-to-regexp
+  https://osv.dev/vulnerability/GHSA-9wv6-86v2-598j
+
+[HIGH 7.5] GHSA-rhx6-c78j-4q9w  path-to-regexp@0.1.7
+  path-to-regexp contains a ReDoS
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  path-to-regexp@0.1.7 -> express@4.16.0
+  fix: 0.1.12 (patch)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "path-to-regexp": "0.1.12" }, then npm install
+  $ # or upgrade the package that pulls it in: express > path-to-regexp
+  https://osv.dev/vulnerability/GHSA-rhx6-c78j-4q9w
+
+[HIGH 7.5] GHSA-hrpp-h998-j3pp  qs@6.5.1
+  qs vulnerable to Prototype Pollution
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  qs@6.5.1 -> express@4.16.0
+  fix: 6.5.3 (patch)  ·  2 dependent(s) block it
+  $ # add to package.json: "overrides": { "qs": "6.5.3" }, then npm install
+  $ # or upgrade the package that pulls it in: express > body-parser > qs
+  https://osv.dev/vulnerability/GHSA-hrpp-h998-j3pp
+
+[MODERATE 4] GHSA-ghr5-ch3p-vcr6  ejs@3.1.5  (direct)
+  ejs lacks certain pollution protection
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js -> src/util/template.js:1
+  fix: 3.1.10 (patch)  ·  dependent ranges allow it
+  $ npm install ejs@3.1.10
+  https://osv.dev/vulnerability/GHSA-ghr5-ch3p-vcr6
+
+[MODERATE 6.1] GHSA-rv95-896h-c2vc  express@4.16.0  (direct)
+  Express.js Open Redirect in malformed URLs
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js:1
+  symbols named by the advisory: encodeurl, location, redirect -> not-referenced
+  fix: 4.19.2 (minor)  ·  dependent ranges allow it
+  $ npm install express@4.19.2
+  https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc
+
+[MODERATE 5] GHSA-hjrf-2m68-5959  jsonwebtoken@8.5.1  (direct)
+  jsonwebtoken's insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js -> src/routes/auth.js:1
+  symbols named by the advisory: secretOrPublicKey -> not-referenced
+  fix: 9.0.0 (major)  ·  dependent ranges allow it
+  $ npm install jsonwebtoken@9.0.0
+  https://osv.dev/vulnerability/GHSA-hjrf-2m68-5959
+
+[MODERATE 6.4] GHSA-qwph-4952-7xr6  jsonwebtoken@8.5.1  (direct)
+  jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify()
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js -> src/routes/auth.js:1
+  symbols named by the advisory: none -> not-referenced
+  fix: 9.0.0 (major)  ·  dependent ranges allow it
+  $ npm install jsonwebtoken@9.0.0
+  https://osv.dev/vulnerability/GHSA-qwph-4952-7xr6
+
+[MODERATE 5.3] GHSA-29mw-wpgm-hmr9  lodash@4.17.15  (direct)
+  Regular Expression Denial of Service (ReDoS) in lodash
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js:3
+  symbols named by the advisory: toNumber, trim, trimEnd -> not-referenced
+  fix: 4.17.21 (patch)  ·  dependent ranges allow it
+  $ npm install lodash@4.17.21
+  https://osv.dev/vulnerability/GHSA-29mw-wpgm-hmr9
+
+[MODERATE 6.5] GHSA-xxjr-mmjv-4gpg  lodash@4.17.15  (direct)
+  Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js:3
+  symbols named by the advisory: unset, omit, pullAt -> not-referenced
+  fix: 4.17.23 (patch)  ·  dependent ranges allow it
+  $ npm install lodash@4.17.23
+  https://osv.dev/vulnerability/GHSA-xxjr-mmjv-4gpg
+
+[MODERATE 6.2] GHSA-rfgr-cjwv-66j6  semver@5.7.1  (direct)
+  node-semver has Regular Expression Denial of Service (ReDoS) in range parsing
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js -> src/util/version.js:1
+  fix: 5.7.3 (patch)  ·  dependent ranges allow it
+  $ npm install semver@5.7.3
+  https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6
+
+[MODERATE 5.3] GHSA-4mjr-xmp4-gh2g  qs@6.5.1
+  qs: Denial of Service via Attacker Controlled isBuffer
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  qs@6.5.1 -> express@4.16.0
+  fix: 6.16.0 (minor)  ·  2 dependent(s) block it
+  $ # add to package.json: "overrides": { "qs": "6.16.0" }, then npm install
+  $ # or upgrade the package that pulls it in: express > body-parser > qs
+  https://osv.dev/vulnerability/GHSA-4mjr-xmp4-gh2g
+
+[MODERATE 3.7] GHSA-6rw7-vpxm-498p  qs@6.5.1
+  qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  qs@6.5.1 -> express@4.16.0
+  fix: 6.14.1 (minor)  ·  2 dependent(s) block it
+  $ # add to package.json: "overrides": { "qs": "6.14.1" }, then npm install
+  $ # or upgrade the package that pulls it in: express > body-parser > qs
+  https://osv.dev/vulnerability/GHSA-6rw7-vpxm-498p
+
+[LOW 5] GHSA-qw6h-vgh9-j6wx  express@4.16.0  (direct)
+  express vulnerable to XSS via response.redirect()
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/server.js:1
+  fix: 4.20.0 (minor)  ·  dependent ranges allow it
+  $ npm install express@4.20.0
+  https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx
+
+[LOW 3.7] GHSA-v422-hmwv-36x6  body-parser@1.18.2
+  body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  body-parser@1.18.2 -> express@4.16.0
+  fix: 1.20.6 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "body-parser": "1.20.6" }, then npm install
+  $ # or upgrade the package that pulls it in: express > body-parser
+  https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6
+
+[LOW] GHSA-pxg6-pf52-xh8x  cookie@0.4.0
+  cookie accepts cookie name, path, and domain with out of bounds characters
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  cookie@0.4.0 -> cookie-parser@1.4.5
+  fix: 0.7.0 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "cookie": "0.7.0" }, then npm install
+  $ # or upgrade the package that pulls it in: cookie-parser > cookie
+  https://osv.dev/vulnerability/GHSA-pxg6-pf52-xh8x
+
+[LOW] GHSA-pxg6-pf52-xh8x  cookie@0.3.1
+  cookie accepts cookie name, path, and domain with out of bounds characters
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  cookie@0.4.0 -> cookie-parser@1.4.5
+  fix: 0.7.0 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "cookie": "0.7.0" }, then npm install
+  $ # or upgrade the package that pulls it in: express > cookie
+  https://osv.dev/vulnerability/GHSA-pxg6-pf52-xh8x
+
+[LOW 5] GHSA-m6fv-jmcg-4jfg  send@0.16.0
+  send vulnerable to template injection that can lead to XSS
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  send@0.16.0 -> express@4.16.0
+  fix: 0.19.0 (minor)  ·  2 dependent(s) block it
+  $ # add to package.json: "overrides": { "send": "0.19.0" }, then npm install
+  $ # or upgrade the package that pulls it in: express > send
+  https://osv.dev/vulnerability/GHSA-m6fv-jmcg-4jfg
+
+[LOW 5] GHSA-cm22-4g7w-348p  serve-static@1.13.0
+  serve-static vulnerable to template injection that can lead to XSS
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  serve-static@1.13.0 -> express@4.16.0
+  fix: 1.16.0 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "serve-static": "1.16.0" }, then npm install
+  $ # or upgrade the package that pulls it in: express > serve-static
+  https://osv.dev/vulnerability/GHSA-cm22-4g7w-348p
+
+SET ASIDE, WITH THE REASON
+  test-only (24)
+    [HIGH 7] axios@0.21.1  GHSA-3g43-6gmg-66jw  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@0.21.1  GHSA-43fc-jf86-j433  imported only from test files, which are not part of the running app
+    [HIGH 7.4] axios@0.21.1  GHSA-6chq-wfr3-2hj9  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@0.21.1  GHSA-cph5-m8f7-6c5x  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@0.21.1  GHSA-hfxv-24rg-xrqf  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@0.21.1  GHSA-j5f8-grm9-p9fc  imported only from test files, which are not part of the running app
+    [HIGH] axios@0.21.1  GHSA-jr5f-v2jv-69x6  imported only from test files, which are not part of the running app
+    [HIGH] axios@0.21.1  GHSA-p92q-9vqr-4j8v  imported only from test files, which are not part of the running app
+    [HIGH 7.4] axios@0.21.1  GHSA-pf86-5x62-jrwf  imported only from test files, which are not part of the running app
+    [HIGH 8.6] axios@0.21.1  GHSA-pjwm-pj3p-43mv  imported only from test files, which are not part of the running app
+    [HIGH 7.2] axios@0.21.1  GHSA-pmwg-cvhr-8vh7  imported only from test files, which are not part of the running app
+    [MODERATE 4.8] axios@0.21.1  GHSA-3p68-rc4w-qgx5  imported only from test files, which are not part of the running app
+    ... 12 more
+  imported outside the entry graph (37)
+    [CRITICAL 9.8] minimist@1.2.0  GHSA-xvch-5gv4-984h  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [CRITICAL 9.8] minimist@0.0.8  GHSA-xvch-5gv4-984h  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [CRITICAL 7.5] tar@6.1.0  GHSA-23hp-3jrh-7fpw  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 8.8] node-fetch@2.6.0  GHSA-r683-j2x4-v87g  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH] tar@6.1.0  GHSA-343g-5v7x-x325  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 8.2] tar@6.1.0  GHSA-34x7-hfp2-rc4v  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 8.2] tar@6.1.0  GHSA-3jfq-g458-7qm9  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 8.2] tar@6.1.0  GHSA-5955-9wpr-37jh  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH] tar@6.1.0  GHSA-5qxq-cgm8-6j7r  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH] tar@6.1.0  GHSA-7c32-79xj-j3jp  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 7.1] tar@6.1.0  GHSA-83g3-92jg-28cx  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH] tar@6.1.0  GHSA-8qq5-rm4j-mr97  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    ... 25 more
+  dev-only, never imported (6)
+    [HIGH 8.1] serialize-javascript@1.9.1  GHSA-5c6j-r48x-rmvq  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 8.1] serialize-javascript@1.9.1  GHSA-hxcc-f52p-wc94  installed as a dev-only dependency and never imported by the app or its tests
+    [MODERATE 4.2] serialize-javascript@1.9.1  GHSA-h9rv-jmmf-4pgx  installed as a dev-only dependency and never imported by the app or its tests
+    [MODERATE] glob@7.1.2  GHSA-c6wh-w8c3-cv3g  installed as a dev-only dependency and never imported by the app or its tests
+    [LOW] serialize-javascript@1.9.1  GHSA-m5mm-p8h7-m29v  installed as a dev-only dependency and never imported by the app or its tests
+    [LOW] diff@3.5.0  GHSA-73rr-hh4g-fpgx  installed as a dev-only dependency and never imported by the app or its tests
+
+scan took 164 ms

@@ -1,0 +1,245 @@
+ZARVADON Reach  ·  @api/source  ·  /home/sandbox/repos/node-express-realworld-example-app
+773 installed packages, 733 queried, 39 source files, entry: src/main.ts
+
+97 advisories affect an installed version: 148 package-advisory pairs across 43 packages.
+    8  reachable at runtime
+   12  in the runtime install closure
+   31  test-only
+   91  dev-only, never imported
+    6  never imported
+
+20 can run when the app runs (10 packages). 128 cannot be loaded from any entry point.
+
+UPGRADES THAT CLOSE WHAT CAN RUN  (10 packages)
+  body-parser     1.20.2 -> 1.20.9       closes  3/3  npm install body-parser@1.20.9
+  body-parser     1.20.1 -> 1.20.9       closes  3/3  npm install body-parser@1.20.9
+  express         4.18.2 -> 4.20.0       closes  2/2  npm install express@4.20.0
+  qs              6.11.0 -> 6.16.1       closes  4/4  # add to package.json: "overrides": { "qs": "6.16.1" }, then npm install
+  path-to-regexp  0.1.7 -> 0.1.13        closes  3/3  # add to package.json: "overrides": { "path-to-regexp": "0.1.13" }, then npm install
+  proxy-addr      2.0.7 -> 2.0.8         closes  1/1  npm update proxy-addr
+  jws             3.2.2 -> 3.2.3         closes  1/1  npm update jws
+  cookie          0.5.0 -> 0.7.0         closes  1/1  # add to package.json: "overrides": { "cookie": "0.7.0" }, then npm install
+  send            0.18.0 -> 0.19.0       closes  1/1  # add to package.json: "overrides": { "send": "0.19.0" }, then npm install
+  serve-static    1.15.0 -> 1.16.0       closes  1/1  # add to package.json: "overrides": { "serve-static": "1.16.0" }, then npm install
+
+CAN RUN IN PRODUCTION
+
+[CRITICAL 9.1] GHSA-jqcg-44mw-7w3h  proxy-addr@2.0.7
+  proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  proxy-addr@2.0.7 -> express@4.18.2
+  fix: 2.0.8 (patch)  ·  dependent ranges allow it
+  $ npm update proxy-addr
+  $ npm ls proxy-addr   # confirm the resolved version is 2.0.8 or newer
+  https://osv.dev/vulnerability/GHSA-jqcg-44mw-7w3h
+
+[HIGH 7.5] GHSA-27r3-jxmh-p828  body-parser@1.20.2  (direct)
+  body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/main.ts:3
+  symbols named by the advisory: gzip -> not-referenced
+  fix: 1.20.9 (patch)  ·  dependent ranges allow it
+  $ npm install body-parser@1.20.9
+  https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828
+
+[HIGH 7.5] GHSA-qwcr-r2fm-qrc7  body-parser@1.20.2  (direct)
+  body-parser vulnerable to denial of service when url encoding is enabled
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/main.ts:3
+  fix: 1.20.3 (patch)  ·  dependent ranges allow it
+  $ npm install body-parser@1.20.3
+  https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7
+
+[HIGH 7.5] GHSA-27r3-jxmh-p828  body-parser@1.20.1  (direct)
+  body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/main.ts:3
+  symbols named by the advisory: gzip -> not-referenced
+  fix: 1.20.9 (patch)  ·  1 dependent(s) block it
+  $ npm install body-parser@1.20.9
+  https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828
+
+[HIGH 7.5] GHSA-qwcr-r2fm-qrc7  body-parser@1.20.1  (direct)
+  body-parser vulnerable to denial of service when url encoding is enabled
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/main.ts:3
+  fix: 1.20.3 (patch)  ·  1 dependent(s) block it
+  $ npm install body-parser@1.20.3
+  https://osv.dev/vulnerability/GHSA-qwcr-r2fm-qrc7
+
+[HIGH 7.5] GHSA-869p-cjfg-cm3x  jws@3.2.2
+  auth0/node-jws Improperly Verifies HMAC Signature
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  jws@3.2.2 -> jsonwebtoken@9.0.2
+  fix: 3.2.3 (patch)  ·  dependent ranges allow it
+  $ npm update jws
+  $ npm ls jws   # confirm the resolved version is 3.2.3 or newer
+  https://osv.dev/vulnerability/GHSA-869p-cjfg-cm3x
+
+[HIGH 7.5] GHSA-37ch-88jc-xwx2  path-to-regexp@0.1.7
+  path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  path-to-regexp@0.1.7 -> express@4.18.2
+  fix: 0.1.13 (patch)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "path-to-regexp": "0.1.13" }, then npm install
+  $ # or upgrade the package that pulls it in: express > path-to-regexp
+  https://osv.dev/vulnerability/GHSA-37ch-88jc-xwx2
+
+[HIGH 7.5] GHSA-9wv6-86v2-598j  path-to-regexp@0.1.7
+  path-to-regexp outputs backtracking regular expressions
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  path-to-regexp@0.1.7 -> express@4.18.2
+  fix: 0.1.10 (patch)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "path-to-regexp": "0.1.10" }, then npm install
+  $ # or upgrade the package that pulls it in: express > path-to-regexp
+  https://osv.dev/vulnerability/GHSA-9wv6-86v2-598j
+
+[HIGH 7.5] GHSA-rhx6-c78j-4q9w  path-to-regexp@0.1.7
+  path-to-regexp contains a ReDoS
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  path-to-regexp@0.1.7 -> express@4.18.2
+  fix: 0.1.12 (patch)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "path-to-regexp": "0.1.12" }, then npm install
+  $ # or upgrade the package that pulls it in: express > path-to-regexp
+  https://osv.dev/vulnerability/GHSA-rhx6-c78j-4q9w
+
+[MODERATE 6.1] GHSA-rv95-896h-c2vc  express@4.18.2  (direct)
+  Express.js Open Redirect in malformed URLs
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/main.ts:1
+  src/main.ts -> src/app/routes/routes.ts:1
+  src/main.ts -> src/app/routes/routes.ts -> src/app/routes/tag/tag.controller.ts:1
+  symbols named by the advisory: encodeurl, location, redirect -> not-referenced
+  fix: 4.19.2 (minor)  ·  dependent ranges allow it
+  $ npm install express@4.19.2
+  https://osv.dev/vulnerability/GHSA-rv95-896h-c2vc
+
+[MODERATE 5.3] GHSA-4mjr-xmp4-gh2g  qs@6.11.0
+  qs: Denial of Service via Attacker Controlled isBuffer
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  qs@6.11.0 -> body-parser@1.20.2
+  fix: 6.16.0 (minor)  ·  3 dependent(s) block it
+  $ # add to package.json: "overrides": { "qs": "6.16.0" }, then npm install
+  $ # or upgrade the package that pulls it in: body-parser > qs
+  https://osv.dev/vulnerability/GHSA-4mjr-xmp4-gh2g
+
+[MODERATE 5.3] GHSA-6pq8-jhm2-2vcw  qs@6.11.0
+  qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  qs@6.11.0 -> body-parser@1.20.2
+  fix: 6.16.1 (minor)  ·  3 dependent(s) block it
+  $ # add to package.json: "overrides": { "qs": "6.16.1" }, then npm install
+  $ # or upgrade the package that pulls it in: body-parser > qs
+  https://osv.dev/vulnerability/GHSA-6pq8-jhm2-2vcw
+
+[MODERATE 3.7] GHSA-6rw7-vpxm-498p  qs@6.11.0
+  qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  qs@6.11.0 -> body-parser@1.20.2
+  fix: 6.14.1 (minor)  ·  3 dependent(s) block it
+  $ # add to package.json: "overrides": { "qs": "6.14.1" }, then npm install
+  $ # or upgrade the package that pulls it in: body-parser > qs
+  https://osv.dev/vulnerability/GHSA-6rw7-vpxm-498p
+
+[LOW 3.7] GHSA-v422-hmwv-36x6  body-parser@1.20.2  (direct)
+  body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/main.ts:3
+  symbols named by the advisory: limit, NaN -> not-referenced
+  fix: 1.20.6 (patch)  ·  dependent ranges allow it
+  $ npm install body-parser@1.20.6
+  https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6
+
+[LOW 3.7] GHSA-v422-hmwv-36x6  body-parser@1.20.1  (direct)
+  body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/main.ts:3
+  symbols named by the advisory: limit, NaN -> not-referenced
+  fix: 1.20.6 (patch)  ·  1 dependent(s) block it
+  $ npm install body-parser@1.20.6
+  https://osv.dev/vulnerability/GHSA-v422-hmwv-36x6
+
+[LOW 5] GHSA-qw6h-vgh9-j6wx  express@4.18.2  (direct)
+  express vulnerable to XSS via response.redirect()
+  REACHABLE: loaded at runtime from an entry point of the app
+  src/main.ts:1
+  src/main.ts -> src/app/routes/routes.ts:1
+  src/main.ts -> src/app/routes/routes.ts -> src/app/routes/tag/tag.controller.ts:1
+  fix: 4.20.0 (minor)  ·  dependent ranges allow it
+  $ npm install express@4.20.0
+  https://osv.dev/vulnerability/GHSA-qw6h-vgh9-j6wx
+
+[LOW] GHSA-pxg6-pf52-xh8x  cookie@0.5.0
+  cookie accepts cookie name, path, and domain with out of bounds characters
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  cookie@0.5.0 -> express@4.18.2
+  fix: 0.7.0 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "cookie": "0.7.0" }, then npm install
+  $ # or upgrade the package that pulls it in: express > cookie
+  https://osv.dev/vulnerability/GHSA-pxg6-pf52-xh8x
+
+[LOW 3.7] GHSA-w7fw-mjwx-w883  qs@6.11.0
+  qs's arrayLimit bypass in comma parsing allows denial of service
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  qs@6.11.0 -> body-parser@1.20.2
+  fix: 6.14.2 (minor)  ·  3 dependent(s) block it
+  $ # add to package.json: "overrides": { "qs": "6.14.2" }, then npm install
+  $ # or upgrade the package that pulls it in: body-parser > qs
+  https://osv.dev/vulnerability/GHSA-w7fw-mjwx-w883
+
+[LOW 5] GHSA-m6fv-jmcg-4jfg  send@0.18.0
+  send vulnerable to template injection that can lead to XSS
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  send@0.18.0 -> express@4.18.2
+  fix: 0.19.0 (minor)  ·  2 dependent(s) block it
+  $ # add to package.json: "overrides": { "send": "0.19.0" }, then npm install
+  $ # or upgrade the package that pulls it in: express > send
+  https://osv.dev/vulnerability/GHSA-m6fv-jmcg-4jfg
+
+[LOW 5] GHSA-cm22-4g7w-348p  serve-static@1.15.0
+  serve-static vulnerable to template injection that can lead to XSS
+  REACHABLE_TRANSITIVE: not imported by the app, but it is in the install closure of a package the app does load at runtime
+  serve-static@1.15.0 -> express@4.18.2
+  fix: 1.16.0 (minor)  ·  1 dependent(s) block it
+  $ # add to package.json: "overrides": { "serve-static": "1.16.0" }, then npm install
+  $ # or upgrade the package that pulls it in: express > serve-static
+  https://osv.dev/vulnerability/GHSA-cm22-4g7w-348p
+
+SET ASIDE, WITH THE REASON
+  test-only (31)
+    [HIGH 8.7] axios@1.6.2  GHSA-35jp-ww65-95wh  imported only from test files, which are not part of the running app
+    [HIGH 7] axios@1.6.2  GHSA-3g43-6gmg-66jw  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@1.6.2  GHSA-43fc-jf86-j433  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@1.6.2  GHSA-4hjh-wcwx-xvwj  imported only from test files, which are not part of the running app
+    [HIGH 7.4] axios@1.6.2  GHSA-6chq-wfr3-2hj9  imported only from test files, which are not part of the running app
+    [HIGH] axios@1.6.2  GHSA-8hc4-vh64-cxmj  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@1.6.2  GHSA-hfxv-24rg-xrqf  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@1.6.2  GHSA-j5f8-grm9-p9fc  imported only from test files, which are not part of the running app
+    [HIGH] axios@1.6.2  GHSA-jr5f-v2jv-69x6  imported only from test files, which are not part of the running app
+    [HIGH] axios@1.6.2  GHSA-p92q-9vqr-4j8v  imported only from test files, which are not part of the running app
+    [HIGH 7.4] axios@1.6.2  GHSA-pf86-5x62-jrwf  imported only from test files, which are not part of the running app
+    [HIGH 7.2] axios@1.6.2  GHSA-pmwg-cvhr-8vh7  imported only from test files, which are not part of the running app
+    ... 19 more
+  dev-only, never imported (91)
+    [CRITICAL] cross-spawn@7.0.3  GHSA-ghv9-86vm-4v8m  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH] nx@17.2.6  GHSA-w2vw-w76x-qr89  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH] nx@17.2.6  GHSA-w3vv-58gj-gw77  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 8.2] @babel/plugin-transform-modules-systemjs@7.23.3  GHSA-fv7c-fp4j-7gwp  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 5.3] brace-expansion@1.1.11  GHSA-3jxr-9vmj-r5cp  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 7.5] brace-expansion@1.1.11  GHSA-6j4f-fj2g-mc7p  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 7.5] brace-expansion@1.1.11  GHSA-mh99-v99m-4gvg  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 7.5] brace-expansion@1.1.11  GHSA-qhr7-859c-m2p7  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 7.5] brace-expansion@1.1.11  GHSA-rgw5-rvv9-x895  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 5.3] brace-expansion@2.0.1  GHSA-3jxr-9vmj-r5cp  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 7.5] brace-expansion@2.0.1  GHSA-6j4f-fj2g-mc7p  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 7.5] brace-expansion@2.0.1  GHSA-mh99-v99m-4gvg  installed as a dev-only dependency and never imported by the app or its tests
+    ... 79 more
+  never imported (6)
+    [CRITICAL] form-data@4.0.0  GHSA-fjxv-7rqg-78g4  installed but never imported by any analysed file
+    [HIGH 7.5] form-data@4.0.0  GHSA-hmw2-7cc7-3qxx  installed but never imported by any analysed file
+    [MODERATE 6.5] follow-redirects@1.15.3  GHSA-cxjh-pqwp-8mfp  installed but never imported by any analysed file
+    [MODERATE 6.1] follow-redirects@1.15.3  GHSA-jchw-25xp-jwwc  installed but never imported by any analysed file
+    [MODERATE] follow-redirects@1.15.3  GHSA-r4q5-vmmm-2653  installed but never imported by any analysed file
+    [MODERATE 7.5] uuid@8.3.2  GHSA-w5hq-g745-h8pq  installed but never imported by any analysed file
+
+scan took 422 ms

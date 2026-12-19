@@ -1,0 +1,53 @@
+ZARVADON Reach  ·  zarvadon-fixture-app  ·  /tmp/vulnapp-fixed
+128 installed packages, 119 queried, 7 source files, entry: src/server.js
+
+65 advisories affect an installed version: 67 package-advisory pairs across 8 packages.
+   24  test-only
+   37  imported outside the entry graph
+    6  dev-only, never imported
+
+0 can run when the app runs (0 packages). 67 cannot be loaded from any entry point.
+
+CAN RUN IN PRODUCTION
+  none.
+
+SET ASIDE, WITH THE REASON
+  test-only (24)
+    [HIGH 7] axios@0.21.1  GHSA-3g43-6gmg-66jw  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@0.21.1  GHSA-43fc-jf86-j433  imported only from test files, which are not part of the running app
+    [HIGH 7.4] axios@0.21.1  GHSA-6chq-wfr3-2hj9  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@0.21.1  GHSA-cph5-m8f7-6c5x  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@0.21.1  GHSA-hfxv-24rg-xrqf  imported only from test files, which are not part of the running app
+    [HIGH 7.5] axios@0.21.1  GHSA-j5f8-grm9-p9fc  imported only from test files, which are not part of the running app
+    [HIGH] axios@0.21.1  GHSA-jr5f-v2jv-69x6  imported only from test files, which are not part of the running app
+    [HIGH] axios@0.21.1  GHSA-p92q-9vqr-4j8v  imported only from test files, which are not part of the running app
+    [HIGH 7.4] axios@0.21.1  GHSA-pf86-5x62-jrwf  imported only from test files, which are not part of the running app
+    [HIGH 8.6] axios@0.21.1  GHSA-pjwm-pj3p-43mv  imported only from test files, which are not part of the running app
+    [HIGH 7.2] axios@0.21.1  GHSA-pmwg-cvhr-8vh7  imported only from test files, which are not part of the running app
+    [MODERATE 4.8] axios@0.21.1  GHSA-3p68-rc4w-qgx5  imported only from test files, which are not part of the running app
+    ... 12 more
+  imported outside the entry graph (37)
+    [CRITICAL 9.8] minimist@1.2.0  GHSA-xvch-5gv4-984h  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [CRITICAL 9.8] minimist@0.0.8  GHSA-xvch-5gv4-984h  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [CRITICAL 7.5] tar@6.1.0  GHSA-23hp-3jrh-7fpw  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 8.8] node-fetch@2.6.0  GHSA-r683-j2x4-v87g  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH] tar@6.1.0  GHSA-343g-5v7x-x325  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 8.2] tar@6.1.0  GHSA-34x7-hfp2-rc4v  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 8.2] tar@6.1.0  GHSA-3jfq-g458-7qm9  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 8.2] tar@6.1.0  GHSA-5955-9wpr-37jh  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH] tar@6.1.0  GHSA-5qxq-cgm8-6j7r  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH] tar@6.1.0  GHSA-7c32-79xj-j3jp  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH 7.1] tar@6.1.0  GHSA-83g3-92jg-28cx  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    [HIGH] tar@6.1.0  GHSA-8qq5-rm4j-mr97  imported, but only by files that no entry point reaches (scripts, tools, one-off jobs)
+    ... 25 more
+  dev-only, never imported (6)
+    [HIGH 8.1] serialize-javascript@1.9.1  GHSA-5c6j-r48x-rmvq  installed as a dev-only dependency and never imported by the app or its tests
+    [HIGH 8.1] serialize-javascript@1.9.1  GHSA-hxcc-f52p-wc94  installed as a dev-only dependency and never imported by the app or its tests
+    [MODERATE 4.2] serialize-javascript@1.9.1  GHSA-h9rv-jmmf-4pgx  installed as a dev-only dependency and never imported by the app or its tests
+    [MODERATE] glob@7.1.2  GHSA-c6wh-w8c3-cv3g  installed as a dev-only dependency and never imported by the app or its tests
+    [LOW] serialize-javascript@1.9.1  GHSA-m5mm-p8h7-m29v  installed as a dev-only dependency and never imported by the app or its tests
+    [LOW] diff@3.5.0  GHSA-73rr-hh4g-fpgx  installed as a dev-only dependency and never imported by the app or its tests
+
+GATE PASSED: nothing at or above REACHABLE
+
+scan took 136 ms

@@ -1,0 +1,421 @@
+{
+  "generated_at": "2026-12-19T11:35:23.461Z",
+  "node": "v22.24.0",
+  "platform": "linux 7.3.4",
+  "rows": [
+    {
+      "repo": "vulnapp",
+      "commit": null,
+      "installed_packages": 111,
+      "npm_audit": {
+        "packages_flagged": 22,
+        "directly_affected": 19,
+        "propagated_rows": 3,
+        "by_severity": {
+          "critical": 5,
+          "high": 11,
+          "moderate": 1,
+          "low": 5,
+          "info": 0
+        },
+        "seconds": 3.3
+      },
+      "zarva": {
+        "advisories": 95,
+        "findings": 98,
+        "packages_affected": 21,
+        "packages_reachable": 13,
+        "reachable_findings": 31,
+        "by_status": {
+          "REACHABLE": 14,
+          "REACHABLE_TRANSITIVE": 17,
+          "TEST_ONLY": 24,
+          "SCRIPT_ONLY": 37,
+          "DEV_ONLY": 6,
+          "NOT_IMPORTED": 0,
+          "UNKNOWN": 0
+        },
+        "seconds": 0.2,
+        "upgrades": [
+          {
+            "package": "lodash",
+            "from": "4.17.15",
+            "to": "4.18.0",
+            "closes": 5,
+            "of": 5
+          },
+          {
+            "package": "jsonwebtoken",
+            "from": "8.5.1",
+            "to": "9.0.0",
+            "closes": 3,
+            "of": 3
+          },
+          {
+            "package": "ejs",
+            "from": "3.1.5",
+            "to": "3.1.10",
+            "closes": 2,
+            "of": 2
+          },
+          {
+            "package": "semver",
+            "from": "5.7.1",
+            "to": "5.7.3",
+            "closes": 2,
+            "of": 2
+          },
+          {
+            "package": "express",
+            "from": "4.16.0",
+            "to": "4.20.0",
+            "closes": 2,
+            "of": 2
+          },
+          {
+            "package": "minimatch",
+            "from": "3.0.4",
+            "to": "3.1.4",
+            "closes": 4,
+            "of": 4
+          },
+          {
+            "package": "body-parser",
+            "from": "1.18.2",
+            "to": "1.20.9",
+            "closes": 3,
+            "of": 3
+          },
+          {
+            "package": "path-to-regexp",
+            "from": "0.1.7",
+            "to": "0.1.13",
+            "closes": 3,
+            "of": 3
+          },
+          {
+            "package": "qs",
+            "from": "6.5.1",
+            "to": "6.16.0",
+            "closes": 3,
+            "of": 3
+          },
+          {
+            "package": "cookie",
+            "from": "0.4.0",
+            "to": "0.7.0",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "cookie",
+            "from": "0.3.1",
+            "to": "0.7.0",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "send",
+            "from": "0.16.0",
+            "to": "0.19.0",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "serve-static",
+            "from": "1.13.0",
+            "to": "1.16.0",
+            "closes": 1,
+            "of": 1
+          }
+        ]
+      }
+    },
+    {
+      "repo": "node-express-realworld-example-app",
+      "commit": "30b68e1",
+      "installed_packages": 773,
+      "npm_audit": {
+        "packages_flagged": 79,
+        "directly_affected": 35,
+        "propagated_rows": 44,
+        "by_severity": {
+          "critical": 3,
+          "high": 16,
+          "moderate": 55,
+          "low": 5,
+          "info": 0
+        },
+        "seconds": 10.9
+      },
+      "zarva": {
+        "advisories": 97,
+        "findings": 148,
+        "packages_affected": 43,
+        "packages_reachable": 10,
+        "reachable_findings": 20,
+        "by_status": {
+          "REACHABLE": 8,
+          "REACHABLE_TRANSITIVE": 12,
+          "TEST_ONLY": 31,
+          "SCRIPT_ONLY": 0,
+          "DEV_ONLY": 91,
+          "NOT_IMPORTED": 6,
+          "UNKNOWN": 0
+        },
+        "seconds": 0.4,
+        "upgrades": [
+          {
+            "package": "body-parser",
+            "from": "1.20.2",
+            "to": "1.20.9",
+            "closes": 3,
+            "of": 3
+          },
+          {
+            "package": "body-parser",
+            "from": "1.20.1",
+            "to": "1.20.9",
+            "closes": 3,
+            "of": 3
+          },
+          {
+            "package": "express",
+            "from": "4.18.2",
+            "to": "4.20.0",
+            "closes": 2,
+            "of": 2
+          },
+          {
+            "package": "qs",
+            "from": "6.11.0",
+            "to": "6.16.1",
+            "closes": 4,
+            "of": 4
+          },
+          {
+            "package": "path-to-regexp",
+            "from": "0.1.7",
+            "to": "0.1.13",
+            "closes": 3,
+            "of": 3
+          },
+          {
+            "package": "proxy-addr",
+            "from": "2.0.7",
+            "to": "2.0.8",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "jws",
+            "from": "3.2.2",
+            "to": "3.2.3",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "cookie",
+            "from": "0.5.0",
+            "to": "0.7.0",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "send",
+            "from": "0.18.0",
+            "to": "0.19.0",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "serve-static",
+            "from": "1.15.0",
+            "to": "1.16.0",
+            "closes": 1,
+            "of": 1
+          }
+        ]
+      }
+    },
+    {
+      "repo": "undici",
+      "commit": "9d483e8",
+      "installed_packages": 639,
+      "npm_audit": {
+        "packages_flagged": 27,
+        "directly_affected": 3,
+        "propagated_rows": 24,
+        "by_severity": {
+          "critical": 0,
+          "high": 0,
+          "moderate": 27,
+          "low": 0,
+          "info": 0
+        },
+        "seconds": 8.2
+      },
+      "zarva": {
+        "advisories": 7,
+        "findings": 29,
+        "packages_affected": 10,
+        "packages_reachable": 0,
+        "reachable_findings": 0,
+        "by_status": {
+          "REACHABLE": 0,
+          "REACHABLE_TRANSITIVE": 0,
+          "TEST_ONLY": 0,
+          "SCRIPT_ONLY": 0,
+          "DEV_ONLY": 29,
+          "NOT_IMPORTED": 0,
+          "UNKNOWN": 0
+        },
+        "seconds": 0.8,
+        "upgrades": []
+      }
+    },
+    {
+      "repo": "socket.io",
+      "commit": "14be6b2",
+      "installed_packages": 1469,
+      "npm_audit": {
+        "packages_flagged": 51,
+        "directly_affected": 18,
+        "propagated_rows": 33,
+        "by_severity": {
+          "critical": 1,
+          "high": 23,
+          "moderate": 27,
+          "low": 0,
+          "info": 0
+        },
+        "seconds": 6.6
+      },
+      "zarva": {
+        "advisories": 67,
+        "findings": 109,
+        "packages_affected": 26,
+        "packages_reachable": 10,
+        "reachable_findings": 19,
+        "by_status": {
+          "REACHABLE": 5,
+          "REACHABLE_TRANSITIVE": 14,
+          "TEST_ONLY": 5,
+          "SCRIPT_ONLY": 0,
+          "DEV_ONLY": 85,
+          "NOT_IMPORTED": 0,
+          "UNKNOWN": 0
+        },
+        "seconds": 0.4,
+        "upgrades": [
+          {
+            "package": "ws",
+            "from": "8.16.0",
+            "to": "8.23.0",
+            "closes": 4,
+            "of": 4
+          },
+          {
+            "package": "uuid",
+            "from": "8.3.2",
+            "to": "11.1.1",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "semver",
+            "from": "7.6.2",
+            "to": "7.8.6",
+            "closes": 4,
+            "of": 4
+          },
+          {
+            "package": "cross-spawn",
+            "from": "7.0.6",
+            "to": "7.1.1",
+            "closes": 3,
+            "of": 3
+          },
+          {
+            "package": "semver",
+            "from": "5.7.2",
+            "to": "5.7.3",
+            "closes": 2,
+            "of": 2
+          },
+          {
+            "package": "parseuri",
+            "from": "0.0.6",
+            "to": null,
+            "closes": 0,
+            "of": 1
+          },
+          {
+            "package": "semver",
+            "from": "7.8.5",
+            "to": "7.8.6",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "semver",
+            "from": "7.6.3",
+            "to": "7.8.6",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "semver",
+            "from": "6.3.1",
+            "to": "6.3.2",
+            "closes": 1,
+            "of": 1
+          },
+          {
+            "package": "terser",
+            "from": "5.51.2",
+            "to": "5.51.3",
+            "closes": 1,
+            "of": 1
+          }
+        ]
+      }
+    },
+    {
+      "repo": "axios",
+      "commit": "d0b4227",
+      "installed_packages": 699,
+      "npm_audit": {
+        "packages_flagged": 2,
+        "directly_affected": 2,
+        "propagated_rows": 0,
+        "by_severity": {
+          "critical": 1,
+          "high": 0,
+          "moderate": 1,
+          "low": 0,
+          "info": 0
+        },
+        "seconds": 3.6
+      },
+      "zarva": {
+        "advisories": 2,
+        "findings": 2,
+        "packages_affected": 2,
+        "packages_reachable": 0,
+        "reachable_findings": 0,
+        "by_status": {
+          "REACHABLE": 0,
+          "REACHABLE_TRANSITIVE": 0,
+          "TEST_ONLY": 0,
+          "SCRIPT_ONLY": 0,
+          "DEV_ONLY": 2,
+          "NOT_IMPORTED": 0,
+          "UNKNOWN": 0
+        },
+        "seconds": 0.1,
+        "upgrades": []
+      }
+    }
+  ]
+}
