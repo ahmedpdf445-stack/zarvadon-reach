@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test test/*.test.js
+      - name: scan the fixture from the committed snapshot
+        run: node bin/zarva.js scan --project fixtures/vulnapp --snapshot evidence/vulnapp-snapshot.json --offline --format json > /tmp/report.json
+      - name: the fixture must still report the same counts
+        run: |
+          test "$(jq -r '.summary.findings' /tmp/report.json)" = "98"
+          test "$(jq -r '.summary.actionable' /tmp/report.json)" = "31"
+      - name: self-scan must not gate on this repository
+        run: node bin/zarva.js scan --project . --fail-on REACHABLE --quiet
